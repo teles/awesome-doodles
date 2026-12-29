@@ -11,7 +11,7 @@ Each doodle is one object that tells an idea in a second. You write a short list
 
 ## Reading the request
 
-A request can be as short as `/awesome-doodles an app that reminds you to water your plants, no face, palette 303`, in any language. "Palette 303" is the number to use in `palette`. "No face" means no eyes and no mouth anywhere in the drawing. Whatever the request leaves out is your choice. If it asks to change a doodle you already made, go to [Change one](#change-one).
+A request can be as short as `/awesome-doodles an app that reminds you to water your plants, palette 303`, in any language. "Palette 303" is the number to use in `palette`. Whatever the request leaves out is your choice. If it asks to change a doodle you already made, go to [Change one](#change-one).
 
 ## Draw one
 
