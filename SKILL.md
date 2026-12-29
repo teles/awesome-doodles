@@ -9,6 +9,10 @@ Each doodle is one object that tells an idea in a second. You write a short list
 
 `<skill>` below is the folder that holds this file. Use its full path.
 
+## Reading the request
+
+A request can be as short as `/awesome-doodles a teapot, no face, palette 303`, in any language. "Palette 303" is the number to use in `palette`. "No face" means no eyes and no mouth anywhere in the drawing. Whatever the request leaves out is your choice. If it asks to change a doodle you already made, go to [Change one](#change-one).
+
 ## Draw one
 
 1. **Read [drawing.md](drawing.md) in full.** It holds the style and how to build the shapes.
@@ -65,11 +69,20 @@ In a set, use a different palette for each doodle, or the same one for all. Two 
 
 Choosing one:
 
-- **Night, calm, deep:** 314, 341, 343, 261. **Cheerful:** 163, 253, 286, 295. **Soft:** 147, 151, 203, 334, 342.
-- **For a face on top of the fill**, avoid 215, 237 and 286: their ink is close to the fill.
+- **Night, calm, deep:** 314, 343, 341. **Cheerful:** 163, 253, 286, 295. **Soft:** 147, 151, 203, 334, 342.
+- **For a face on top of the fill**, avoid the palettes that make `look` warn that the ink is close to the fill.
 - **`fill2` exists** in 253, 256, 261, 271, 286, 295, 303, 307 and 341. In the others, color 3 is the same as color 2.
 - **In a set, look at the backgrounds too.** 334, 342 and 165 are all pink, and side by side they look repeated.
 
 ## Change one
 
-Edit the same JSON, look again and save with `--force`. Change what was asked and keep the rest.
+People keep asking: "give it a hat", "make it sleepy", "now in night colors". Change what was asked and keep every other number as it is.
+
+1. **Copy the JSON first**, for example to `teapot-before.json`, and give both files to `look`. Side by side, anything that moved by accident shows. Delete the copy at the end.
+2. Make the change:
+   - **A new part on top**, such as a hat: open the outline where the part covers it, as drawing.md explains. Do not redraw the rest of the outline.
+   - **A new fill** goes before the lines, so every line after it gets a new number. Update each `"of"`.
+   - **No room in the frame:** use `move`, or let the new part overlap the body.
+   - **A mood**, such as sleepy or angry: change the eyes, and the mouth if it needs to match. Nothing else.
+   - **Colors:** change only `palette`. If the drawing uses color 3, choose one that has `fill2`, or two areas will become one.
+3. Update `scene` and `title`, look again and save with `--force`.

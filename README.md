@@ -14,6 +14,10 @@ npx skills add teles/awesome-doodles
 
 Then ask your agent for a doodle: *"Use awesome-doodles to draw something for my page about bread"*. It runs in your own agent, so nothing is sent to me.
 
+Then keep asking: *"give it a hat"*, *"make it look sleepy"*, *"now in night colors"*. Only what you asked for changes.
+
+![The same octopus four times: smiling, with a hat, asleep, and in night colors](.github/changes.png)
+
 ## What is inside
 
 - [SKILL.md](SKILL.md): the steps the agent follows

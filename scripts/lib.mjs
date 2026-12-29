@@ -74,7 +74,7 @@ export function check(doodle) {
   if (!shapes.some((s) => s.type === 'fill')) warnings.push('no fill: the second ink is missing');
   if (shapes.findLastIndex((s) => s.type === 'fill') > shapes.findIndex((s) => s.type !== 'fill')) warnings.push('a fill comes after a line, so it covers the line. Fills go first');
   if (contrast(colors.ink, colors.background) < 2.8) warnings.push('the ink is hard to see on the background');
-  if (shapes.some((s) => s.type === 'dot') && contrast(colors.ink, colors.fill) < 1.6) warnings.push('the ink is close to the fill in this palette: a face on top of the fill will be hard to see');
+  if (shapes.some((s) => s.type !== 'fill') && contrast(colors.ink, colors.fill) < 1.6) warnings.push('the ink is close to the fill in this palette: a face or a detail on top of the fill will be hard to see');
   return { errors, warnings, offFrame };
 }
 
@@ -86,3 +86,12 @@ export function toSvg(doodle, { transparent = false, title = doodle.title } = {}
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}"${label} fill="none" stroke="${c.ink}" stroke-width="${LINE}" stroke-linecap="round" stroke-linejoin="round">\n${safe ? `<title>${safe}</title>\n` : ''}${transparent ? '' : `<rect width="${WIDTH}" height="${HEIGHT}" fill="${c.background}" stroke="none"/>\n`}${resolve(doodle).shapes.map(tag).join('\n')}\n</svg>\n`;
 }
 export const load = (file) => ({ name: basename(file, '.json'), ...JSON.parse(readFileSync(file, 'utf8')) });
+
+/** Cuts one C curve in two that keep its shape. */
+export function split(d, t) {
+  const m = d.match(/^M([^MLCZ]+)C([^MLCZ]+)$/), p = m && points(`${m[1]} ${m[2]}`);
+  if (p?.length !== 4 || !(t > 0 && t < 1)) throw new Error('split needs one curve, "M20 80C20 40 60 20 100 20", and a number between 0 and 1');
+  const between = (l) => l.slice(1).map((q, n) => [0, 1].map((k) => l[n][k] + (q[k] - l[n][k]) * t));
+  const a = between(p), b = between(a), [c] = between(b), write = (s, ...r) => `M${s.map(round).join(' ')}C${r.flat().map(round).join(' ')}`;
+  return [write(p[0], a[0], b[0], c), write(c, b[1], a[2], p[3])];
+}

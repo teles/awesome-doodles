@@ -5,13 +5,14 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { check, load, palettes, readPalette, toSvg } from './lib.mjs';
+import { check, load, palettes, readPalette, split, toSvg } from './lib.mjs';
 
 const HELP = `doodle check <file.json...>                       finds mistakes
 doodle look  <file.json...> --out sheet.png       draws a sheet to look at, big and at stamp size
              [--with cat-on-shelf,bread]          puts finished examples beside yours
 doodle save  <file.json...> --to <folder>         writes one SVG per file
              [--transparent] [--force]
+doodle split "M.. ..C.." 0.4                      cuts one curve in two, same shape
 doodle palettes --out palettes.png                draws every palette`;
 
 const [command, ...rest] = process.argv.slice(2), files = [], options = {};
@@ -46,6 +47,8 @@ function inspect(list, looking) {
 if (command === 'palettes') {
   const all = Object.entries(palettes), sample = load(fileURLToPath(new URL('../examples/bread.json', import.meta.url)));
   picture(`<style>body{margin:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;font:700 20px system-ui}svg{display:block}</style>${all.map(([n]) => `<div>${toSvg({ ...sample, palette: n, shapes: [...sample.shapes, { type: 'fill', color: 3, d: 'M160 20L184 20L184 44L160 44Z' }] })}${n}</div>`).join('')}`, 1280, Math.ceil(all.length / 6) * 215 + 20, options.out ?? 'palettes.png');
+} else if (command === 'split' && files.length === 2) {
+  try { console.log(split(files[0], Number(files[1])).join('\n')); } catch (e) { stop(e.message); }
 } else if (['check', 'look', 'save'].includes(command) && files.length) {
   let list; try { list = files.map(load); } catch (e) { stop(e.message); }
   if (!inspect(list, command === 'look')) process.exit(1);

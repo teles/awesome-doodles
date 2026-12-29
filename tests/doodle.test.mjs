@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { check, contrast, load, palettes, readPalette, resolve, toSvg } from '../scripts/lib.mjs';
+import { check, contrast, load, palettes, readPalette, resolve, split, toSvg } from '../scripts/lib.mjs';
 
 const folder = new URL('../examples/', import.meta.url), examples = readdirSync(folder).filter((f) => f.endsWith('.json')).map((f) => load(new URL(f, folder).pathname));
 const box = (over = {}) => ({ palette: 279, shapes: [{ type: 'fill', d: 'M45 35L165 35L165 135L45 135Z' }, { type: 'line', d: 'M40 30L160 30L160 130L40 130Z' }], ...over });
@@ -36,3 +36,7 @@ test('a fill follows its line, also when the drawing turns and moves', () => {
 });
 test('the title comes from the file', () => assert.match(toSvg(box({ title: 'A box' })), /<title>A box<\/title>/));
 test('the example in SKILL.md works', () => { const t = readFileSync(new URL('../SKILL.md', import.meta.url), 'utf8'); const json = t.split('```json')[1].split('```')[0]; assert.deepEqual(check(JSON.parse(json)).errors, []); });
+test('splits a curve without changing its shape', () => {
+  assert.deepEqual(split('M0 0C0 40 40 80 80 80', 0.5), ['M0 0C0 20 10 40 25 55', 'M25 55C40 70 60 80 80 80']);
+  assert.throws(() => split('M0 0L10 10', 0.5), /one curve/); assert.throws(() => split('M0 0C0 40 40 80 80 80', 2), /between 0 and 1/);
+});

@@ -46,7 +46,7 @@ This is the signature of the style. A fill repeats the outline it belongs to, **
 - Round shapes take four `C` curves. For a circle of radius `r`, the control points sit about `0.55 × r` from each end. Move a few by 1 or 2.
 - Corners of boxes can be sharp: the pen rounds them.
 - The hand is loose, but the parts meet. A handle starts and ends **on** the outline. A leg starts at the edge of the body. A line that stops 5 short looks like a mistake, not like charm.
-- Where one part is in front of another, leave out the hidden line. There is no eraser: lines do not cover each other. Open the outline there and start again on the other side: a box with a clip on top is `M40 30L80 29M120 28L160 27L161 130L41 132L40 30`.
+- Where one part is in front of another, leave out the hidden line. There is no eraser: lines do not cover each other. Open the outline there and start again on the other side: a box with a clip on top is `M40 30L80 29M120 28L160 27L161 130L41 132L40 30`. To cut a curve without changing its shape, split it: for `P0`, `P1`, `P2`, `P3` cut at `t`, take the points between neighbors at `t`, three times over. `node <skill>/scripts/doodle.mjs split "M20 80C20 40 60 20 100 20" 0.4` does it for you. A fill with `of` still works on an open outline: it closes with a straight edge.
 
 ## Faces
 
@@ -59,7 +59,7 @@ A face makes most objects friendlier. Two dots and a curve, nothing else:
 ```
 
 - The mouth sits **between** the eyes and just below them, about as wide as half the gap between the eyes. Low and wide mouths look strange.
-- A closed eye is a short curve: `M76 105C79 110 85 110 88 105` for asleep, or upside down for happy.
+- A closed eye is a short curve: `M76 105C79 110 85 110 88 105` for asleep, or upside down for happy. Use `"width": 4.5`, and a small mouth: three curves of the same size blur together.
 - Put the face on the largest calm area. Keep other lines at least 8 away from it.
 - Leave the face out when the object already has one part that draws the eye, such as a clock dial or a keyhole.
 
