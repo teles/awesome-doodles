@@ -40,3 +40,9 @@ test('splits a curve without changing its shape', () => {
   assert.deepEqual(split('M0 0C0 40 40 80 80 80', 0.5), ['M0 0C0 20 10 40 25 55', 'M25 55C40 70 60 80 80 80']);
   assert.throws(() => split('M0 0L10 10', 0.5), /one curve/); assert.throws(() => split('M0 0C0 40 40 80 80 80', 2), /between 0 and 1/);
 });
+test('a fill with its own path only slips when asked', () => {
+  const d = 'M40 30L160 30L160 130L40 130Z', at = (s) => resolve(box({ shapes: [s] })).shapes[0];
+  assert.equal(at({ type: 'fill', d }).d, d); assert.deepEqual(at({ type: 'fill', slip: true, d }), { type: 'fill', d: 'M45 35L165 35L165 135L45 135Z' });
+  for (const s of [{ type: 'line', slip: true, d }, { type: 'fill', slip: 5, d }]) assert.match(check(box({ shapes: [s] })).errors.join(), /"slip"/);
+});
+test('every gallery doodle passes without errors', () => { const g = new URL('../gallery/', import.meta.url); for (const f of readdirSync(g)) assert.deepEqual(check(load(new URL(f, g).pathname)).errors, [], f); });

@@ -23,7 +23,7 @@ Then keep asking: *"show that it is a reminder"*, *"make it wink"*, *"now in nig
 - [SKILL.md](SKILL.md): the steps the agent follows
 - [drawing.md](drawing.md): the style
 - [examples](examples): 18 doodles from the site
-- [gallery](gallery): ten doodles drawn by agents that only had this skill
+- [gallery](gallery): 13 doodles drawn by agents that only had this skill
 
 Looking at the drawings needs Node 20 or newer and Chrome. There is nothing else to install.
 

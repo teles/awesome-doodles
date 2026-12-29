@@ -1,0 +1,15 @@
+{
+  "scene": "A smiling star wears a name badge, so you can learn what it is called.",
+  "title": "Uma estrela sorrindo com um crachá no peito",
+  "palette": 343,
+  "shapes": [
+    {"type":"fill","of":3},
+    {"type":"fill","color":1,"d":"M75 90L123 87L125 112L77 115Z"},
+    {"type":"line","d":"M99 9L122 51L172 58L137 94L146 146L100 124L55 148L62 95L27 60L77 51Z"},
+    {"type":"dot","cx":84,"cy":63,"r":4},
+    {"type":"dot","cx":115,"cy":62,"r":4},
+    {"type":"line","d":"M92 70C95 77 104 77 107 69","width":4.5},
+    {"type":"line","color":2,"d":"M85 102C89 95 92 107 96 101C100 95 103 107 107 100L115 100","width":4.5},
+    {"type":"line","d":"M24 22L24 36M17 29L31 29M176 104L176 116M170 110L182 110","width":4.5}
+  ]
+}

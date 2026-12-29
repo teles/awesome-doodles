@@ -25,12 +25,12 @@ export function readPalette(p) {
 }
 const round = (v) => Math.round(v * 10) / 10;
 const mapPath = (d, f) => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => f(+x, +y).map(round).join(' '));
-/** Works out the shortcuts: "rotate" and "move" for the whole drawing, then each fill that follows a line with "of". */
+/** Works out the shortcuts: "rotate" and "move" for the whole drawing, then the fills that slip: with "of", which copies a line, or with "slip", which moves their own "d". */
 export function resolve(doodle) {
   const { rotate = 0, move = [0, 0], shapes } = doodle, a = (rotate * Math.PI) / 180, [mx, my] = move, [ox, oy] = [WIDTH / 2, HEIGHT / 2];
   const place = (x, y) => [ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a) + mx, oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a) + my];
   const placed = !rotate && !mx && !my ? shapes : shapes.map((s) => { if (s.type === 'dot') { const [cx, cy] = place(s.cx, s.cy).map(round); return { ...s, cx, cy }; } return s.d ? { ...s, d: mapPath(s.d, place) } : s; });
-  return { ...doodle, shapes: placed.map(({ of, ...s }) => (of === undefined ? s : { ...s, d: mapPath(placed[of - 1].d, (x, y) => [x + SLIP, y + SLIP]) })) };
+  return { ...doodle, shapes: placed.map(({ of, slip, ...s }) => (of === undefined && !slip ? s : { ...s, d: mapPath(of === undefined ? s.d : placed[of - 1].d, (x, y) => [x + SLIP, y + SLIP]) })) };
 }
 const points = (d) => { const n = d.match(/-?\d+(?:\.\d)?/g).map(Number); return n.flatMap((v, i) => (i % 2 ? [] : [[v, n[i + 1]]])); };
 /** Points along the drawing itself. Control points of a curve do not count: the curve does not touch them. */
@@ -60,6 +60,7 @@ export function check(doodle) {
     if (!['fill', 'line', 'dot'].includes(s?.type)) return say('"type" must be fill, line or dot');
     if (s.color !== undefined && ![1, 2, 3].includes(s.color)) say('"color" must be 1 (ink), 2 (fill) or 3 (fill2)');
     if (s.width !== undefined && !(s.width >= 1 && s.width <= 20)) say('"width" must be from 1 to 20');
+    if (s.slip !== undefined && (s.slip !== true || s.type !== 'fill' || s.of !== undefined)) say('"slip" is only true, and only goes in a fill with its own "d". A fill with "of" already slips');
     if (s.type === 'dot') { if (![s.cx, s.cy, s.r].every(Number.isFinite) || s.r <= 0) say('a dot needs cx, cy and r'); } else if (s.of !== undefined) { const line = shapes[s.of - 1]; if (s.type !== 'fill' || s.d !== undefined || line?.type !== 'line' || typeof line.d !== 'string') say('"of" goes in a fill without "d", and holds the number of a line, counting from 1'); } else if (typeof s.d !== 'string' || !PATH.test(s.d)) say('"d" only takes M, L, C and Z, with one space between numbers and at most one decimal: M10 20C15 30 25 30 30 20Z');
   });
   let colors; try { colors = readPalette(doodle.palette); } catch (e) { errors.push(e.message); }
@@ -67,7 +68,7 @@ export function check(doodle) {
   const { x0, x1, y0, y1 } = reach(resolve(doodle).shapes), [w, h] = [x1 - x0, y1 - y0];
   const free = Math.min(x0, y0, WIDTH - x1, HEIGHT - y1), offFrame = free < 0;
   if (offFrame) errors.push(`the drawing leaves the ${WIDTH} by ${HEIGHT} frame: it goes from ${Math.round(x0)},${Math.round(y0)} to ${Math.round(x1)},${Math.round(y1)}`);
-  else if (free < 5) warnings.push(`only ${Math.round(free)} free at one of the edges, counting the pen. Leave at least 5`);
+  else if (free < 5) warnings.push(`only ${Math.floor(free * 10) / 10} free at one of the edges, counting the pen. Leave at least 5`);
   if (Math.abs((x0 + x1) / 2 - WIDTH / 2) > 11 || Math.abs((y0 + y1) / 2 - HEIGHT / 2) > 11) warnings.push(`off center: the middle is at ${Math.round((x0 + x1) / 2)},${Math.round((y0 + y1) / 2)}, not 100,80`);
   if (h < 85 && w < 120) warnings.push(`small: ${Math.round(w)} by ${Math.round(h)}. Aim for about 110 to 130 tall, or 140 to 170 wide`);
   if (shapes.length > 18) warnings.push(`${shapes.length} shapes is a lot: most doodles have 7 to 13`);

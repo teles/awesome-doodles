@@ -34,10 +34,20 @@ They are drawn in order, so **fills go first**, then lines, then dots.
 
 This is the signature of the style. A fill repeats the outline it belongs to, **moved about 5 to the right and 5 down**. A sliver of background shows on the upper left, and a sliver of color sticks out on the lower right.
 
-- Write `{ "type": "fill", "of": 2 }` and the fill copies shape 2 and slips by itself. Write a `d` only when the fill covers something else than one outline.
+- Write `{ "type": "fill", "of": 2 }` and the fill copies shape 2 and slips by itself.
+- When the fill covers something else than one outline, write its own `d` exactly over the lines and add `"slip": true`. Without it the fill stays where you wrote it, with no sliver.
 - Fill the character, not the prop, even if the prop is larger. Leave ears, legs and handles without fill, or the drawing gets heavy.
+- When things sit inside something, such as books on a shelf or peas in a pod, fill only one of the two: the one that tells the idea. In `gallery/book-house.json` the books have color and the house does not. Things that touch share one fill.
 - A body in two parts takes one fill around both. Two fills leave a seam.
 - Small solid details, such as teeth or a nose, are a fill with `"color": 1`. They stay in place: only areas of color slip.
+- A label with a mark on it, such as a name badge, is that same solid fill with a `line` of `"color": 2` on top. Put the label with the other fills, after the one it sits on, and the mark with the lines. From `gallery/star-badge.json`:
+
+  ```json
+  { "type": "fill", "of": 3 },
+  { "type": "fill", "color": 1, "d": "M75 90L123 87L125 112L77 115Z" },
+  { "type": "line", "d": "M99 9L122 51L172 58L137 94L146 146L100 124L55 148L62 95L27 60L77 51Z" },
+  { "type": "line", "color": 2, "width": 4.5, "d": "M85 102C89 95 92 107 96 101C100 95 103 107 107 100L115 100" }
+  ```
 
 ## Lines that look handmade
 

@@ -1,0 +1,19 @@
+{
+  "scene": "A coat on its hanger waits to know if today is a day of sun or of snow.",
+  "title": "Um casaco no cabide, entre o sol e a neve",
+  "palette": 303,
+  "shapes": [
+    {"type":"fill","of":2},
+    {"type":"line","d":"M80 36L58 46L54 148L147 146L142 45L120 35L101 60Z"},
+    {"type":"line","d":"M58 46C44 54 37 84 33 117L54 120M142 45C157 54 164 82 168 114L146 118"},
+    {"type":"line","d":"M80 36C90 28 110 27 120 35M100 29L100 23C109 20 107 9 99 9C95 9 92 12 92 15"},
+    {"type":"line","d":"M99 101L100 146M67 124L83 123M122 122L137 121M35 103L55 106M166 100L145 104"},
+    {"type":"dot","cx":110,"cy":109,"r":3.5},
+    {"type":"dot","cx":111,"cy":129,"r":3.5},
+    {"type":"dot","cx":83,"cy":78,"r":4},
+    {"type":"dot","cx":117,"cy":77,"r":4},
+    {"type":"line","d":"M92 83C96 90 105 90 109 82"},
+    {"type":"line","d":"M20 36C20 25 37 25 37 36C37 47 20 47 20 36ZM28 18L28 12M14 24L10 20M42 23L46 18M15 49L11 53","width":4.5},
+    {"type":"line","d":"M174 18L175 50M160 26L189 42M189 25L161 43","width":4.5}
+  ]
+}

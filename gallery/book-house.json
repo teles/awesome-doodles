@@ -1,0 +1,18 @@
+{
+  "scene": "A smiling little house on a post, full of books for the neighbors to take and leave.",
+  "title": "Uma casinha sorridente na calçada, cheia de livros",
+  "palette": 334,
+  "shapes": [
+    {"type":"fill","d":"M67 129L66 78L87 77L88 87L108 86L109 128Z"},
+    {"type":"fill","d":"M115 128L132 80L152 86L139 127Z"},
+    {"type":"line","d":"M28 57L99 9L173 54Z"},
+    {"type":"line","d":"M42 57L45 129L159 126L156 55"},
+    {"type":"line","d":"M62 128L61 73L82 72L83 128M82 82L103 81L104 127"},
+    {"type":"line","d":"M111 127L127 75L147 81L134 126"},
+    {"type":"line","d":"M62 88L82 87M62 113L83 112M83 97L103 96M122 92L142 98"},
+    {"type":"line","d":"M91 129L92 152M111 128L111 151"},
+    {"type":"dot","cx":85,"cy":35,"r":4},
+    {"type":"dot","cx":115,"cy":34,"r":4},
+    {"type":"line","d":"M93 38C96 44 104 44 107 37","width":4.5}
+  ]
+}
