@@ -1,0 +1,18 @@
+{
+  "scene": "A smiling moka pot has fresh coffee ready.",
+  "palette": 342,
+  "shapes": [
+    {"type":"fill","d":"M51 49L141 47L131 101L85 103L72 65Z"},
+    {"type":"fill","d":"M84 103L132 101L145 150L73 152Z"},
+    {"type":"line","d":"M46 44L136 42L126 96L80 98L67 60Z"},
+    {"type":"line","d":"M79 98L127 96L140 145L68 147Z"},
+    {"type":"line","d":"M70 43C76 27 122 26 130 42"},
+    {"type":"dot","cx":99,"cy":25,"r":6},
+    {"type":"line","d":"M134 55L164 53L158 100"},
+    {"type":"line","d":"M95 98L92 145M112 97L116 144"},
+    {"type":"line","d":"M40 34C34 28 44 22 38 14M56 32C50 26 60 20 54 12"},
+    {"type":"line","d":"M97 75C100 81 107 81 110 74"},
+    {"type":"dot","cx":89,"cy":68,"r":4},
+    {"type":"dot","cx":118,"cy":67,"r":4}
+  ]
+}

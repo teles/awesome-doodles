@@ -1,0 +1,13 @@
+{
+  "scene": "A lightning bolt in a hurry.",
+  "palette": 286,
+  "shapes": [
+    {"type":"fill","d":"M127 12L51 96L95 96L79 154L161 72L117 72L145 12Z"},
+    {"type":"line","d":"M122 8L46 92L90 92L74 150L156 68L112 68L140 8Z"},
+    {"type":"line","d":"M94 80C98 85 104 85 108 79"},
+    {"type":"line","d":"M40 40L20 40M34 60L10 60M30 100L14 100"},
+    {"type":"line","d":"M154 96L170 96M146 114L164 114"},
+    {"type":"dot","cx":90,"cy":76,"r":3.5},
+    {"type":"dot","cx":112,"cy":76,"r":3.5}
+  ]
+}

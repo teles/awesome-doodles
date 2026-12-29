@@ -1,0 +1,16 @@
+{
+  "scene": "A smiling watering can lets a few drops fall.",
+  "palette": 156,
+  "shapes": [
+    {"type":"fill","d":"M81 71L144 68L151 137L75 140Z"},
+    {"type":"line","d":"M76 66L139 63L146 132L70 135Z"},
+    {"type":"line","d":"M81 65C83 30 130 28 133 63"},
+    {"type":"line","d":"M141 76C176 66 180 118 145 116"},
+    {"type":"line","d":"M71 122L35 73M74 91L50 61"},
+    {"type":"line","d":"M26 79L58 54"},
+    {"type":"line","d":"M24 96L21 105M38 103L35 113M22 121L19 130"},
+    {"type":"line","d":"M99 104C103 111 112 111 116 103"},
+    {"type":"dot","cx":89,"cy":97,"r":4},
+    {"type":"dot","cx":126,"cy":95,"r":4}
+  ]
+}

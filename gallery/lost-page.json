@@ -1,0 +1,14 @@
+{
+  "scene": "A page runs away from the site.",
+  "palette": 163,
+  "shapes": [
+    {"type":"fill","d":"M80 29L130 26L156 51L159 115L84 119Z"},
+    {"type":"line","d":"M75 24L125 21L151 46L154 110L79 114Z"},
+    {"type":"line","d":"M125 21L127 48L151 46"},
+    {"type":"line","d":"M99 113L89 132L71 130M133 111L143 128L135 144L147 146"},
+    {"type":"line","d":"M59 44L39 45M63 68L31 70M65 93L43 95"},
+    {"type":"line","d":"M109 81C113 88 122 88 126 80"},
+    {"type":"dot","cx":100,"cy":74,"r":4},
+    {"type":"dot","cx":135,"cy":72,"r":4}
+  ]
+}

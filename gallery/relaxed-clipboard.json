@@ -1,0 +1,14 @@
+{
+  "scene": "A clipboard with nothing left to do puts its arms behind its head.",
+  "palette": 163,
+  "shapes": [
+    {"type":"fill","d":"M70 37L140 35L142 126L71 128Z"},
+    {"type":"line","d":"M83 32L65 32L66 123L137 121L135 30L120 31"},
+    {"type":"line","d":"M83 21L117 20L118 40L84 41Z"},
+    {"type":"line","d":"M65 74L33 58L65 44M136 72L168 55L135 42"},
+    {"type":"line","d":"M86 123C89 135 104 137 115 147L125 144M115 122C112 134 97 138 87 148L76 145"},
+    {"type":"line","d":"M83 63C86 59 92 59 95 63M107 62C110 58 116 58 119 62"},
+    {"type":"line","d":"M95 72C98 77 105 77 108 71"},
+    {"type":"line","d":"M86 101L97 111L117 91"}
+  ]
+}
