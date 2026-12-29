@@ -12,11 +12,11 @@ Ask for "a doodle for a post about sleep" and the agent picks an object, draws i
 npx skills add teles/awesome-doodles
 ```
 
-Then ask your agent for a doodle: *"Use awesome-doodles to draw something for my page about bread"*. It runs in your own agent, so nothing is sent to me.
+Then ask your agent for a doodle: *"/awesome-doodles an app that reminds you to water your plants"*. You bring the idea, and the agent finds the object that tells it. It runs in your own agent, so nothing is sent to me.
 
-Then keep asking: *"give it a hat"*, *"make it look sleepy"*, *"now in night colors"*. Only what you asked for changes.
+Then keep asking: *"show that it is a reminder"*, *"make it wink"*, *"now in night colors"*. Only what you asked for changes.
 
-![The same octopus four times: smiling, with a hat, asleep, and in night colors](.github/changes.png)
+![The same watering can four times: smiling, with a ringing bell, winking, and in night colors](.github/changes.png)
 
 ## What is inside
 
